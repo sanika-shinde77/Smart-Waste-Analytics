@@ -1,0 +1,180 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Smart Canteen</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff3e4, #ffe0bd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-container {
+    width: 900px;
+    max-width: 100%;
+    min-height: 550px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px #0002;
+}
+
+.left {
+    background: #173d2b;
+    color: white;
+    padding: 55px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.left span { color: #ff8b45; }
+
+.left p {
+    color: #e4eee7;
+    line-height: 1.8;
+}
+
+.food-icon {
+    font-size: 100px;
+    margin-top: 35px;
+    text-align: center;
+}
+
+.right {
+    padding: 55px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right h2 {
+    font-size: 30px;
+    color: #173d2b;
+}
+
+.subtitle {
+    color: #888;
+    margin: 8px 0 30px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+input:focus { border-color: #f15a24; }
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: #f15a24;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-btn:hover { background: #d84918; }
+
+.links {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.links a {
+    color: #f15a24;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media(max-width: 650px) {
+    .login-container { grid-template-columns: 1fr; }
+    .left { padding: 30px; text-align: center; }
+    .food-icon { font-size: 55px; margin-top: 10px; }
+    .right { padding: 35px 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="left">
+        <h1>Welcome to <span>Smart Canteen!</span></h1>
+        <p>Fresh food, easy ordering and a smarter dining experience for students.</p>
+        <div class="food-icon">🍔 🍕 🍟</div>
+    </div>
+
+    <div class="right">
+        <h2>Login</h2>
+        <p class="subtitle">Enter your details to continue</p>
+        {% if messages %}
+    {% for message in messages %}
+        <p style="color:red; margin-bottom:15px;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter your username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+
+            <button type="submit" class="login-btn">Login Now →</button>
+        </form>
+
+        <div class="links">
+            Don't have an account? <a href="{% url 'register' %}">Register</a>
+            <br><br>
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

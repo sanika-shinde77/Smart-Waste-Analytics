@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | Smart Canteen</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff3e4, #ffe0bd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.register-box {
+    width: 950px;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px #0002;
+}
+
+.left {
+    background: #173d2b;
+    color: white;
+    padding: 55px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left h1 {
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+
+.left span { color: #ff8b45; }
+
+.left p {
+    line-height: 1.8;
+    color: #e3eee6;
+}
+
+.food {
+    font-size: 90px;
+    text-align: center;
+    margin-top: 35px;
+}
+
+.right { padding: 45px 45px; }
+
+.right h2 {
+    color: #173d2b;
+    font-size: 29px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 13px;
+    margin: 7px 0 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+input:focus { border-color: #f15a24; }
+
+.register-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: #f15a24;
+    color: white;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.register-btn:hover { background: #d84918; }
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.login-link a {
+    color: #f15a24;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media(max-width: 700px) {
+    .register-box { grid-template-columns: 1fr; }
+    .left { padding: 30px; text-align: center; }
+    .food { font-size: 55px; margin-top: 10px; }
+    .right { padding: 30px 22px; }
+}
+
+@media(max-width: 420px) {
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <div class="left">
+        <h1>Join <span>Smart Canteen!</span></h1>
+        <p>Create your account and enjoy easy food ordering, quick service and a smarter campus dining experience.</p>
+        <div class="food">🍔 🍕 🥤</div>
+    </div>
+
+    <div class="right">
+        <h2>Create Account</h2>
+        <p class="subtitle">Register as a Smart Canteen student</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <div>
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" placeholder="Enter full name" required>
+                </div>
+
+                <div>
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="Choose username" required>
+                </div>
+            </div>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter email address" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Enter phone number" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Create password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" placeholder="Confirm password" required>
+
+            <button type="submit" class="register-btn">Create Account →</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+            <br><br>
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

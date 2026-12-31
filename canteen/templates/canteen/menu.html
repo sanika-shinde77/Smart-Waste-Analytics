@@ -1,0 +1,290 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Menu | Smart Canteen</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #fffaf3;
+    color: #29251f;
+}
+
+nav {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #0001;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span { color: #f15a24; }
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    margin-left: 22px;
+}
+
+nav a:hover { color: #f15a24; }
+
+.hero {
+    background: linear-gradient(120deg, #ffe1bd, #fff5e9);
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.hero span {
+    color: #f15a24;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.hero h1 b { color: #f15a24; }
+
+.hero p { color: #666; }
+
+.menu { padding: 55px 7%; }
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h2 { font-size: 30px; }
+
+.heading p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.categories a {
+    text-decoration: none;
+    background: white;
+    border: 1px solid #eee;
+    padding: 11px 22px;
+    border-radius: 30px;
+    color: #333;
+    font-weight: 600;
+}
+
+.categories a:hover {
+    background: #f15a24;
+    color: white;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 7px 25px #00000010;
+    transition: .3s;
+}
+
+.card:hover { transform: translateY(-7px); }
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.info { padding: 20px; }
+
+.info h3 { font-size: 19px; }
+
+.info p {
+    font-size: 13px;
+    color: #777;
+    margin: 8px 0 16px;
+}
+
+.price {
+    color: #f15a24;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.add {
+    float: right;
+    background: #f15a24;
+    color: white;
+    text-decoration: none;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add:hover { background: #c94314; }
+
+footer {
+    background: #173d2b;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+@media(max-width: 800px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a { margin: 5px; }
+
+    .food-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 520px) {
+    .food-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🍴 Smart <span>Canteen</span></div>
+    <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="#">Login</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <span>OUR FOOD COLLECTION</span>
+    <h1>Discover Our <b>Delicious Menu!</b></h1>
+    <p>Fresh food, amazing taste and a smarter way to order.</p>
+</section>
+
+<section class="menu">
+
+    <div class="heading">
+        <h2>Explore Our Menu 🍽️</h2>
+        <p>Choose your favourite food and enjoy!</p>
+    </div>
+
+    <div class="categories">
+        <a href="#all">🍽️ All Food</a>
+        <a href="#burger">🍔 Burgers</a>
+        <a href="#pizza">🍕 Pizza</a>
+        <a href="#snacks">🍟 Snacks</a>
+        <a href="#drinks">🥤 Drinks</a>
+    </div>
+
+    <div class="food-grid" id="all">
+
+        <div class="card" id="burger">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" alt="Burger">
+            <div class="info">
+                <h3>Cheese Burger</h3>
+                <p>Fresh burger with cheese and vegetables.</p>
+                <span class="price">₹80</span>
+                <a href="#" class="add">Add +</a>
+            </div>
+        </div>
+
+        <div class="card" id="pizza">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591" alt="Pizza">
+            <div class="info">
+                <h3>Italian Pizza</h3>
+                <p>Delicious pizza with extra cheese.</p>
+                <span class="price">₹120</span>
+                <a href="#" class="add">Add +</a>
+            </div>
+        </div>
+
+        <div class="card" id="snacks">
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877" alt="Fries">
+            <div class="info">
+                <h3>French Fries</h3>
+                <p>Crispy golden potato fries.</p>
+                <span class="price">₹50</span>
+                <a href="#" class="add">Add +</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af" alt="Sandwich">
+            <div class="info">
+                <h3>Veg Sandwich</h3>
+                <p>Fresh vegetable grilled sandwich.</p>
+                <span class="price">₹60</span>
+                <a href="#" class="add">Add +</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187" alt="Cake">
+            <div class="info">
+                <h3>Chocolate Cake</h3>
+                <p>Soft and delicious chocolate cake.</p>
+                <span class="price">₹70</span>
+                <a href="#" class="add">Add +</a>
+            </div>
+        </div>
+
+        <div class="card" id="drinks">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e" alt="Cold Drink">
+            <div class="info">
+                <h3>Fresh Cold Drink</h3>
+                <p>Refreshing chilled beverage.</p>
+                <span class="price">₹40</span>
+                <a href="#" class="add">Add +</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <h2>🍴 Smart Canteen</h2>
+    <p>Smart Choice for Smart Students!</p>
+    <p>© 2026 Smart Canteen. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
